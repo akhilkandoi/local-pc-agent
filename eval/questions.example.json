@@ -1,0 +1,20 @@
+{
+  "retrieval": [
+    {"query": "paper that introduces the Transformer with self-attention", "relevant": ["Attention_is_all_you_need"]},
+    {"query": "code that parses the config file and loads settings", "relevant": ["my-project\\src\\settings.py"]},
+    {"query": "do i have any book on personal finance?", "relevant": ["Personal_Finance_Basics"]},
+    {"query": "where is my rent agreement", "relevant": ["Documents\\Home\\rent_agreement.pdf", "rent_agreement"]}
+  ],
+  "agent": [
+    {"question": "How many files do I have?", "expect_tool": ["sql_query"]},
+    {"question": "What are my 5 biggest files?", "expect_tool": ["sql_query"]},
+    {"question": "Which file talks about the Transformer architecture?", "expect_tool": ["search_content"]},
+    {"question": "Show me the first part of settings.py in the my-project folder", "expect_tool": ["read_file"]},
+    {"question": "what does my rent agreement say about the deposit", "expect_tool": ["sql_query", "search_content", "read_file"]}
+  ],
+  "not_found": [
+    {"question": "Is there a file about quantum cheese farming?"},
+    {"question": "Where is the invoice from the Martian embassy?"},
+    {"question": "Do I have a Klingon grammar textbook?"}
+  ]
+}

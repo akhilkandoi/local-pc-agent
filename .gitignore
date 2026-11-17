@@ -1,0 +1,18 @@
+# Python-generated files
+__pycache__/
+*.py[oc]
+build/
+dist/
+wheels/
+*.egg-info
+
+# Virtual environments
+.venv
+
+data/
+logs/
+
+# eval: keep the code, hide anything with personal file names
+eval/questions.json
+eval/results.json
+eval/history.jsonl
