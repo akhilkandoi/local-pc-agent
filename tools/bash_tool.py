@@ -28,6 +28,7 @@ import os
 import re
 import shlex
 import subprocess
+import time
 
 import config
 from core.logger import get_logger
@@ -79,10 +80,6 @@ def _check(command: str) -> str | None:
     return None
 
 
-import time
-
-DOCKER_DESKTOP_EXE = r"C:\Users\LENOVO\AppData\Roaming\Microsoft\Windows\Start Menu\Docker Desktop.lnk"
-
 
 def docker_ready() -> bool:
     """True if the Docker engine answers."""
@@ -93,17 +90,33 @@ def docker_ready() -> bool:
     except Exception:
         return False
 
+def _find_docker_desktop() -> str | None:
+    """Look for Docker Desktop in the usual places. Env var overrides all."""
+    candidates = [
+        os.environ.get("DOCKER_DESKTOP_EXE"),
+        os.path.join(os.environ.get("APPDATA", ""), "Microsoft", "Windows",
+                     "Start Menu", "Docker Desktop.lnk"),
+        os.path.join(os.environ.get("ProgramData", ""), "Microsoft", "Windows",
+                     "Start Menu", "Programs", "Docker Desktop.lnk"),
+        os.path.join(os.environ.get("ProgramFiles", ""), "Docker", "Docker",
+                     "Docker Desktop.exe"),
+    ]
+    return next((p for p in candidates if p and os.path.exists(p)), None)
+
 
 def ensure_docker(wait_seconds: int = 90) -> bool:
     """Start Docker Desktop if it is not running. Returns True when ready."""
     if not config.USE_DOCKER_SANDBOX or docker_ready():
         return True
-    if not os.path.exists(DOCKER_DESKTOP_EXE):
-        log.warning("Docker Desktop not found at %s", DOCKER_DESKTOP_EXE)
+
+    exe = _find_docker_desktop()
+    if not exe:
+        log.warning("Docker Desktop not found. Start it manually, "
+                    "or set the DOCKER_DESKTOP_EXE environment variable.")
         return False
 
     log.info("Starting Docker Desktop...")
-    os.startfile(DOCKER_DESKTOP_EXE)     # opens the shortcut like a double-click
+    os.startfile(exe)     # opens the shortcut or .exe like a double-click
     deadline = time.time() + wait_seconds
     while time.time() < deadline:
         if docker_ready():
@@ -112,7 +125,6 @@ def ensure_docker(wait_seconds: int = 90) -> bool:
         time.sleep(3)
     log.warning("Docker did not start within %d s", wait_seconds)
     return False
-
 
 def run_bash(command: str) -> dict:
     """Run one allowed read-only command and return its output."""

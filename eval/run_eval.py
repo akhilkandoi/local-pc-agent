@@ -35,6 +35,7 @@ import os
 import time
 from datetime import datetime
 
+import ollama
 import config
 from agent.llm import stream_chat
 from agent.loop import run_turn
@@ -139,7 +140,6 @@ def check_paths(answer, files, folders):
     return len(found), fake
 
 
-import ollama
 
 def says_found(question: str, answer: str) -> bool:
     prompt = JUDGE_PROMPT.format(question=question, answer=answer[:1500])

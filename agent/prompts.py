@@ -43,8 +43,7 @@ use LIMIT 1: list the matches, and if there is more than one, show them and \
 ask which one the user means.
 - Only state what the tool results say. Do not add details of your own.
 - If the user gives a file name or a title, use sql_query and match the name \
-with LIKE, putting % between the words (not spaces). Give priority to pdfs, docx, ppt, etc, unless user explicitly says some other extention.
-- Search 
+with LIKE, putting % between the words (not spaces). Give priority to pdfs, docx, ppt, etc, unless user explicitly says some other extention. 
 """
 
 

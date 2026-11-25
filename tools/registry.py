@@ -59,11 +59,11 @@ TOOL_SCHEMAS = [
         "function": {
             "name": "search_content",
             "description": (
-                "Search what files are ABOUT, by meaning. Use for questions like "
-                "'which file talks about X' or 'where did I write code for Y'. "
-                "Returns the best matching files with a snippet and summary. "
-                "NOT for names, sizes, or dates (use sql_query for those)."
-                "Optional folder name or part of a path, like 'pc-agent'."
+                """Search what files are ABOUT, by meaning. Use for questions like 
+                'which file talks about X' or 'where did I write code for Y'. 
+                Returns the best matching files with a snippet and summary. 
+                NOT for names, sizes, or dates (use sql_query for those).
+                Optional folder name or part of a path, like 'pc-agent'."""
             ),
             "parameters": {
                 "type": "object",

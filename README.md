@@ -199,7 +199,7 @@ pc-agent/
 │
 ├── docs/
 │   ├── screenshot.png       # chat UI screenshot used in this README
-│   └── architecture.png     # architecture diagram used in this README
+│   └── architecture.jpeg     # architecture diagram used in this README
 │
 ├── logs/                    # created automatically
 └── data/                    # files.db, chats.db, chroma/ (created automatically)

@@ -26,7 +26,6 @@ log = get_logger(__name__)
 
 _client = ollama.Client(host=config.OLLAMA_URL)
 _supports_think_flag = True
-_THINK_BLOCK = re.compile(r"<think>.*?</think>", re.DOTALL)
 
 
 def _open_stream(messages, tools):

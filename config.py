@@ -129,7 +129,7 @@ NOTIFY = True              # Windows pop-up messages
 # -----------------------------------------------------------------------------
 # Logging of tool use (kept off by default so file contents stay out of logs)
 # -----------------------------------------------------------------------------
-LOG_TOOL_RESULTS = False   # True = also log what tools returned (debugging only)
+LOG_TOOL_RESULTS = True   # True = also log what tools returned (debugging only)
 SQL_TIMEOUT_SEC = 5        # a query running longer than this is cancelled
 
 
